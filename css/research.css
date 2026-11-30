@@ -53,4 +53,15 @@
 .research-list a {
     font-weight: 600;
     text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .research-page {
+        max-width: 75ch;
+    }
+
+    .research-section h2 {
+        line-height: 1.35;
+    }
 }

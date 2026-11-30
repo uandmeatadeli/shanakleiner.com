@@ -197,10 +197,13 @@ h1 {
     right: 10px;
     /* Moves the button to the right side */
     z-index: 1000;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 /* Side Menu Styling */
 .menu {
+    box-sizing: border-box;
     height: 100%;
     width: 0;
     position: fixed;
@@ -208,9 +211,14 @@ h1 {
     right: 0;
     /* Change from left to right */
     background: white;
-    overflow-x: hidden;
-    transition: 0.4s;
+    overflow: auto;
+    overscroll-behavior: contain;
+    z-index: 999;
     padding-top: 60px;
+}
+
+.menu:not([hidden]) {
+    width: 200px;
 }
 
 
@@ -224,39 +232,133 @@ h1 {
     transition: 0.3s;
 }
 
-.menu a:hover {
-    background: #575757;
+@media (hover: hover) {
+    .menu a:hover {
+        background: #f0f0f0;
+    }
 }
 
-/* Close Button (Inside Menu) */
-#close-btn {
-    /* position: absolute; */
-    top: 10px;
-    right: 20px;
-    font-size: 30px;
-    background: none;
-    border: none;
-    color: black;
-    cursor: pointer;
+.menu a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 
-@media (max-width: 959px) {
+:where(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.menu a:focus-visible,
+.pdf-overlay:focus-visible {
+    outline-offset: -4px;
+}
+
+/* Give the compact layout its own fluid sizing rather than scaling the desktop. */
+@media (max-width: 1100px) {
+    .page-scale {
+        zoom: 1;
+        transform: none;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 60px clamp(16px, 4vw, 36px) 0;
+    }
+
+    .page-scale > h1,
+    .page-scale > .header h1 {
+        padding-inline: 0;
+        margin-top: 0;
+        line-height: 1.2;
+    }
+
+    #menu-btn {
+        width: 48px;
+        height: 48px;
+        top: 6px;
+        right: 8px;
+    }
+
+    .menu:not([hidden]) {
+        width: min(280px, 100%);
+        border-left: 1px solid #e0e0e0;
+        box-shadow: -4px 0 16px rgb(0 0 0 / 10%);
+    }
+
     .content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         justify-items: center;
-        padding: 20px;
+        padding: 0 0 40px;
+    }
+
+    .headshotContainer {
+        justify-self: center;
+        max-width: 100%;
+    }
+
+    .headshot {
+        max-width: 100%;
+    }
+
+    .contact {
+        max-width: 100%;
+    }
+
+    .emailLink,
+    .iconContainer a {
+        min-height: 44px;
+        max-width: 100%;
+        display: grid;
+        place-items: center;
+        overflow-wrap: anywhere;
+    }
+
+    .iconContainer {
+        padding: 0;
+    }
+
+    .iconContainer a {
+        min-width: 44px;
     }
 
     .bio {
         flex-direction: column;
-        align-items: center;
-        flex-wrap: wrap;
-        max-width: 100%;
+        max-width: 62ch;
     }
 
     .bioIntro,
     .bioBody {
-        max-width: 100%;
-        align-self: stretch;
+        min-width: 0;
+        max-width: none;
     }
+
+    .bioBody {
+        line-height: 1.65;
+    }
+
+    .titleContainer h1 {
+        font-size: clamp(28px, 6vw, 40px);
+    }
+
+    .pdf-footer,
+    .pdf-controls {
+        flex-wrap: wrap;
+    }
+
+    .pdf-controls .pdf-btn {
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .pdf-controls .pdf-indicator {
+        font-size: 13px;
+    }
+}
+
+.menu:not(.menu-enhanced):not([hidden]) {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 12px;
+    border: 0;
+    box-shadow: none;
 }

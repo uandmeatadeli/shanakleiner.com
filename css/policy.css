@@ -32,10 +32,8 @@ h1 {
     display: inline-block;
 }
 
-.policy-title-link:hover,
-.policy-title-link:focus-visible {
+.policy-title-link:hover {
     text-decoration: underline;
-    outline: none;
 }
 
 .pdf-click-wrap {
@@ -122,17 +120,30 @@ h1 {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
     .policy-container {
-        padding: 10px;
+        padding: 0;
     }
 
-    .policy-item,
+    .policy-item {
+        box-sizing: border-box;
+        padding-inline: 0;
+    }
+
     .pdf-click-wrap {
-        max-width: 100%;
+        box-sizing: border-box;
     }
 
-    .pdf-btn {
-        padding: 4px 6px;
+    .policy-title-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        line-height: 1.45;
+        text-decoration: underline;
+    }
+
+    .pdf-overlay:focus-visible {
+        outline: 2px solid #000;
+        outline-offset: -4px;
     }
 }
