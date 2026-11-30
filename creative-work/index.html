@@ -11,7 +11,6 @@
     <link rel="icon" type="image/png" href="../images/mango.png">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/creative-work.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -20,7 +19,7 @@
         <div class="creativeWorksContainer">
             <div class="ah-teng">
                 <div class="videoContainer">
-                    <iframe src="https://player.vimeo.com/video/458564610" width="640" height="360" frameborder="0"
+                    <iframe src="https://player.vimeo.com/video/458564610" width="640" height="360" frameborder="0" title="ah, Teng"
                         allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
                     <div class="subtitle"><span class="work-title">ah, Teng</span> (2020) | Director</div>
                 </div>
@@ -51,7 +50,7 @@
 
             <div class="life-of-abundance">
                 <div class="videoContainer">
-                    <iframe src="https://www.youtube.com/embed/DS6GsO1oDpQ" width="640" height="360" frameborder="0"
+                    <iframe src="https://www.youtube.com/embed/DS6GsO1oDpQ" width="640" height="360" frameborder="0" title="Life of Abundance"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen></iframe>
                     <div class="subtitle"><span class="work-title">Life of Abundance</span> (2024) | Producer</div>
@@ -84,7 +83,7 @@
                         <button class="pdf-overlay" type="button" aria-label="Next page of Caretaker PDF"></button>
                     </div>
                     <div class="pdf-footer">
-                        <div class="subtitle"><span class="work-title">Caretaker</span> (2021)</div>
+                        <div class="subtitle"><a class="work-title pdf-link" href="../documents/creative-work/Caretaker.pdf" aria-label="Open Caretaker PDF">Caretaker</a> (2021)</div>
                         <div class="pdf-controls">
                             <button class="pdf-btn" data-pdf-prev aria-label="Previous page">◀</button>
                             <div class="pdf-indicator" data-pdf-indicator>Page 1</div>
@@ -125,7 +124,7 @@
                         <button class="pdf-overlay" type="button" aria-label="Next page of Facing It PDF"></button>
                     </div>
                     <div class="pdf-footer">
-                        <div class="subtitle"><span class="work-title">Facing It</span></div>
+                        <div class="subtitle"><a class="work-title pdf-link" href="../documents/creative-work/Facing-It.pdf" aria-label="Open Facing It PDF">Facing It</a></div>
                         <div class="pdf-controls">
                             <button class="pdf-btn" data-pdf-prev aria-label="Previous page">◀</button>
                             <div class="pdf-indicator" data-pdf-indicator>Page 1</div>
@@ -137,7 +136,14 @@
         </div>
     </div>
 
-    <div id="menu-container"></div>
+    <button id="menu-btn" type="button" aria-label="Main navigation"
+        aria-expanded="false" aria-controls="side-menu" hidden>&#9776;</button>
+    <nav id="side-menu" class="menu" aria-label="Main navigation">
+        <a href="/home/">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/policy/">Policy</a>
+        <a href="/creative-work/" aria-current="page">Creative Work</a>
+    </nav>
 
     <script src="../js/script.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

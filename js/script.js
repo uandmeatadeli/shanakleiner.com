@@ -1,36 +1,49 @@
-$(function () {
+(() => {
+    const button = document.getElementById("menu-btn");
+    const menu = document.getElementById("side-menu");
+    if (!button || !menu) return;
 
-    // Use root-relative menu path so it works from any subdirectory
-    let menuPath = "/menu.html";
-    let isMenuOpen = false;
+    const compact = window.matchMedia("(max-width: 1100px)");
+    const isHome = Boolean(menu.querySelector('[href="/home/"][aria-current="page"]'));
 
-    $("#menu-container").load(menuPath, function () {
-        const menu = document.getElementById("side-menu");
-        const menuBtn = document.getElementById("menu-btn");
+    const setOpen = (open) => {
+        menu.hidden = !open;
+        button.setAttribute("aria-expanded", String(open));
+    };
 
-        // if we are on the home page have menu open by default
-        if (window.location.pathname === "/" || window.location.pathname.endsWith("home/")) {
-            const menu = document.getElementById("side-menu");
-            if (menu) {
-                menu.style.width = "200px";
-                isMenuOpen = true;
-                document.body.classList.add("menu-open");
-            }
-        }
+    setOpen(isHome && !compact.matches);
+    menu.classList.add("menu-enhanced");
+    button.hidden = false;
 
-        // Open Menu
-        menuBtn.addEventListener("click", () => {
-            if (!isMenuOpen) {
-                menu.style.width = "200px";
-                isMenuOpen = true;
-                document.body.classList.add("menu-open");
-            } else {
-                menu.style.width = "0";
-                isMenuOpen = false;
-                document.body.classList.remove("menu-open");
-            }
-        });
+    const close = () => {
+        if (menu.hidden) return;
+        if (menu.contains(document.activeElement)) button.focus();
+        setOpen(false);
+    };
 
+    button.addEventListener("click", () => setOpen(menu.hidden));
+
+    menu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) close();
     });
 
-});
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !menu.hidden) {
+            button.focus();
+            close();
+        }
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target) && !button.contains(event.target)) close();
+    });
+
+    compact.addEventListener("change", () => {
+        if (compact.matches) close();
+        else setOpen(isHome);
+    });
+
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) setOpen(isHome && !compact.matches);
+    });
+})();
