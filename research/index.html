@@ -11,7 +11,6 @@
     <link rel="icon" type="image/png" href="../images/mango.png">
     <link rel="stylesheet" href="../css/styles.css">
     <link rel="stylesheet" href="../css/research.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 
 <body>
@@ -157,7 +156,14 @@
             </section>
         </div>
     </div>
-    <div id="menu-container"></div>
+    <button id="menu-btn" type="button" aria-label="Main navigation"
+        aria-expanded="false" aria-controls="side-menu" hidden>&#9776;</button>
+    <nav id="side-menu" class="menu" aria-label="Main navigation">
+        <a href="/home/">Home</a>
+        <a href="/research/" aria-current="page">Research</a>
+        <a href="/policy/">Policy</a>
+        <a href="/creative-work/">Creative Work</a>
+    </nav>
 
     <script src="../js/script.js"></script>
 </body>

@@ -22,9 +22,9 @@
                     <a class="emailLink" href="mailto:shanakleiner@gmail.com">shanakleiner@gmail.com</a>
                     <div class="iconContainer">
                         <a href="../documents/ShanaKleinerResume.pdf" target="_blank" rel="noopener noreferrer"><img
-                                src="../images/resume.png" class="icon"></a>
+                                src="../images/resume.png" alt="Resume (PDF)" class="icon"></a>
                         <a href="https://www.linkedin.com/in/shana-kleiner-6a6ba2312/" target="_blank"
-                            rel="noopener noreferrer"><img src="../images/linkedin.png" class="icon"></a>
+                            rel="noopener noreferrer"><img src="../images/linkedin.png" alt="LinkedIn" class="icon"></a>
                     </div>
 
                 </div>
@@ -66,9 +66,15 @@
         </div>
     </div>
 
-    <div id="menu-container"></div>
+    <button id="menu-btn" type="button" aria-label="Main navigation"
+        aria-expanded="false" aria-controls="side-menu" hidden>&#9776;</button>
+    <nav id="side-menu" class="menu" aria-label="Main navigation">
+        <a href="/home/" aria-current="page">Home</a>
+        <a href="/research/">Research</a>
+        <a href="/policy/">Policy</a>
+        <a href="/creative-work/">Creative Work</a>
+    </nav>
 
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../js/script.js"></script>
 </body>
 

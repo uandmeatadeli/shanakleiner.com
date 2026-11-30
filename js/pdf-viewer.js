@@ -83,7 +83,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         wrapper.addEventListener("click", (event) => {
             event.preventDefault();
-            if (suppressClick) {
+            if (suppressClick && event.detail > 0 && event.pointerType === "mouse") {
                 suppressClick = false;
                 return;
             }
@@ -117,18 +117,13 @@ document.addEventListener("DOMContentLoaded", () => {
             }, HOLD_DELAY_MS);
         };
 
-        ["mousedown", "touchstart"].forEach((evt) => {
-            wrapper.addEventListener(evt, (event) => {
-                event.preventDefault();
-                startAutoAdvance();
-            }, { passive: false });
+        wrapper.addEventListener("pointerdown", (event) => {
+            suppressClick = false;
+            if (event.pointerType === "mouse" && event.button === 0) startAutoAdvance();
         });
 
-        ["mouseup", "touchend", "touchcancel", "mouseleave"].forEach((evt) => {
-            wrapper.addEventListener(evt, (event) => {
-                event.preventDefault();
-                stopAutoAdvance();
-            }, { passive: false });
+        ["pointerup", "pointercancel", "pointerleave"].forEach((evt) => {
+            wrapper.addEventListener(evt, stopAutoAdvance);
         });
 
         if (nextBtn) {
